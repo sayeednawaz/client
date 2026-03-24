@@ -1,0 +1,9 @@
+.home-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.content-area {
+  padding-bottom: 70px;
+  min-height: 100vh;
+}

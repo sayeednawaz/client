@@ -1,0 +1,113 @@
+.message-input-container {
+  background: white;
+  border-top: 1px solid #e0e0e0;
+  padding: 10px 20px;
+  position: relative;
+}
+
+.media-preview-small {
+  margin-bottom: 10px;
+  position: relative;
+  display: inline-block;
+}
+
+.media-preview-small img,
+.media-preview-small video {
+  max-width: 100px;
+  max-height: 100px;
+  border-radius: 8px;
+}
+
+.media-preview-small audio {
+  width: 200px;
+}
+
+.remove-media {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.message-input-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.emoji-btn,
+.media-buttons button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  color: #999;
+  padding: 8px;
+  transition: color 0.3s ease;
+}
+
+.emoji-btn:hover,
+.media-buttons button:hover {
+  color: #667eea;
+}
+
+.media-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.message-input-wrapper textarea {
+  flex: 1;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  max-height: 100px;
+  transition: border-color 0.3s ease;
+}
+
+.message-input-wrapper textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.send-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.send-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 10px rgba(102, 126, 234, 0.4);
+}
+
+.emoji-picker {
+  position: absolute;
+  bottom: 70px;
+  right: 20px;
+  z-index: 1000;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+}

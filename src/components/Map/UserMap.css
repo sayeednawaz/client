@@ -1,0 +1,169 @@
+.user-map-container {
+  height: calc(100vh - 70px);
+  position: relative;
+  background: #f5f5f5;
+}
+
+.user-map-container .leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+.custom-div-icon {
+  background: none;
+  border: none;
+}
+
+.user-marker {
+  position: relative;
+  cursor: pointer;
+}
+
+.user-marker-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.user-marker:hover .user-marker-img {
+  transform: scale(1.1);
+}
+
+.online-status {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.online-status.online {
+  background: #4caf50;
+}
+
+.online-status.offline {
+  background: #999;
+}
+
+.map-popup {
+  text-align: center;
+  min-width: 200px;
+}
+
+.popup-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.map-popup h4 {
+  margin: 5px 0;
+  color: #333;
+}
+
+.map-popup p {
+  margin: 5px 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.popup-message-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.popup-message-btn:hover {
+  transform: translateY(-2px);
+}
+
+.user-profile-sidebar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 100%;
+  background: white;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  overflow-y: auto;
+  animation: slideIn 0.3s ease-out;
+  z-index: 1000;
+}
+
+.user-profile-sidebar .close-sidebar {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+}
+
+.user-profile-sidebar img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 20px auto;
+  display: block;
+}
+
+.user-profile-sidebar h3 {
+  text-align: center;
+  margin: 10px 0;
+  color: #333;
+}
+
+.user-profile-sidebar p {
+  text-align: center;
+  color: #666;
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.user-profile-sidebar .message-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.user-profile-sidebar .message-btn:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .user-profile-sidebar {
+    width: 100%;
+  }
+}
