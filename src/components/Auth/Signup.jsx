@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import LocationPicker from '../Map/LocationPicker';
 import './Signup.css';
 
 const Signup = () => {
-  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     name: '',
@@ -52,7 +50,6 @@ const Signup = () => {
           );
           const data = await response.json();
           
-          // Extract location details with fallbacks
           const locationData = {
             lat: latitude,
             lng: longitude,
@@ -67,7 +64,6 @@ const Signup = () => {
           setStep(4);
         } catch (error) {
           console.error('Error getting address:', error);
-          // Set default location with required fields
           setPermanentLocation({
             lat: latitude,
             lng: longitude,
@@ -110,7 +106,6 @@ const Signup = () => {
     setLoading(true);
     setError('');
 
-    // Validate required fields
     if (!formData.name || !formData.email || !formData.phone || !formData.password || 
         !formData.age || !formData.gender || !formData.dob) {
       setError('Please fill all required fields');
@@ -118,7 +113,6 @@ const Signup = () => {
       return;
     }
 
-    // Validate age
     const ageNum = parseInt(formData.age);
     if (ageNum < 13 || ageNum > 120) {
       setError('Age must be between 13 and 120');
@@ -126,14 +120,12 @@ const Signup = () => {
       return;
     }
 
-    // Ensure location has all required fields
     if (!permanentLocation) {
       setError('Please select your location');
       setLoading(false);
       return;
     }
 
-    // Ensure location has district
     if (!permanentLocation.district || permanentLocation.district === 'Unknown') {
       permanentLocation.district = 'New Delhi';
       permanentLocation.state = 'Delhi';
@@ -167,22 +159,16 @@ const Signup = () => {
       console.log('📥 Registration response:', response.data);
 
       if (response.data && response.data.token) {
-        // Store token and user data
         localStorage.setItem('token', response.data.token);
         localStorage.setItem('user', JSON.stringify(response.data.user));
-        
-        // Set axios default header
         axios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
-        
         alert('Registration successful!');
-        // Force redirect to home
         window.location.href = '/';
       } else {
         setError(response.data?.message || 'Registration failed');
       }
     } catch (error) {
       console.error('❌ Registration error:', error);
-      console.error('Error details:', error.response?.data);
       setError(error.response?.data?.message || 'Registration failed. Please try again.');
     } finally {
       setLoading(false);

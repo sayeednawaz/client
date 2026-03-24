@@ -14,7 +14,6 @@ const ChatList = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  // Define all hooks at the top level (before any conditional returns)
   const fetchConversations = useCallback(async () => {
     try {
       const response = await axios.get('http://localhost:5000/api/chat/conversations');
@@ -49,7 +48,13 @@ const ChatList = () => {
     }
   }, [userId, getOrCreateConversation]);
 
-  // Now we can have conditional returns after all hooks are called
+  const selectConversation = (conversation) => {
+    setSelectedConversation(conversation);
+    const otherUser = conversation.participants.find(p => p._id !== user.id);
+    setSelectedUser(otherUser);
+    navigate(`/chat/${otherUser._id}`);
+  };
+
   if (!user) {
     return <div className="chat-loading">Please login to view chats</div>;
   }
@@ -70,19 +75,6 @@ const ChatList = () => {
       </div>
     );
   }
-
-  const selectConversation = (conversation) => {
-    setSelectedConversation(conversation);
-    const otherUser = conversation.participants.find(p => p._id !== user.id);
-    setSelectedUser(otherUser);
-    navigate(`/chat/${otherUser._id}`);
-  };
-
-  const backToList = () => {
-    setSelectedConversation(null);
-    setSelectedUser(null);
-    navigate('/chat');
-  };
 
   return (
     <div className="chat-list-container">
